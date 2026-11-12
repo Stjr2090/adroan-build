@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <div className="page-wrap page-contact">
       <PageHeader title="Contact">
-        <p className="intro">Adroan is based in Kampala, Uganda.</p>
+        <p className="intro">Have a question or an idea to share? Get in touch.</p>
       </PageHeader>
 
       <Reveal as="section" className="contact-section">
