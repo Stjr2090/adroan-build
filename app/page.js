@@ -2,11 +2,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import HomeStory from '@/components/HomeStory';
 import HeroReveal from '@/components/HeroReveal';
+import LaunchHold from '@/components/LaunchHold';
 import './home.css';
 
 export default function HomePage() {
   return (
     <>
+      <LaunchHold />
       <HeroReveal />
       <HomeStory />
       <div className="home-wash" aria-hidden="true">
@@ -19,7 +21,10 @@ export default function HomePage() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "(function(){document.documentElement.classList.add('js-hero');})();",
+            "(function(){var r=document.documentElement;r.classList.add('js-hero');" +
+            "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname==='/'&&!location.hash&&window.scrollY===0){" +
+            "r.classList.add('launch-hold');" +
+            "window.__launchHoldFailsafe=setTimeout(function(){r.classList.remove('launch-hold');},12000);}})();",
         }}
       />
 
