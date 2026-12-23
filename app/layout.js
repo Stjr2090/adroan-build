@@ -23,6 +23,7 @@ const jakarta = localFont({
 export const metadata = {
   title: 'Adroan – Solutions built with communities, for communities',
   description: 'Solutions built with communities, for communities.',
+  icons: { icon: '/icon.svg' },
 };
 
 export default function RootLayout({ children }) {

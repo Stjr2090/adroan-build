@@ -325,6 +325,7 @@ export default function SiteHeader() {
             <>
               <span className="brand-divider" aria-hidden="true" />
               <span className="brand-hinga" aria-hidden="true" />
+              <span className="sr-only">HINGA</span>
             </>
           )}
         </Link>

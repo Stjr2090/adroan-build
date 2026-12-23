@@ -53,7 +53,22 @@ export default function HeroReveal() {
     gsap.set(lines[1], { y: 24, opacity: 0 });
     gsap.set(button, { y: 16, opacity: 0 });
 
-    const timeline = gsap.timeline({ paused: false });
+    // Launch hold: the arrival belongs to the hold's release (240ms after it
+    // signals), so it never plays behind an opaque plate. A 10s safety net
+    // starts it anyway if the hold never signals.
+    const holdUp = document.documentElement.classList.contains('launch-hold');
+    let gateTimer = null;
+    let gateListener = null;
+    const timeline = gsap.timeline({ paused: holdUp });
+    if (holdUp) {
+      gateListener = () => gsap.delayedCall(0.24, () => timeline.play());
+      document.addEventListener('adroan:hold-release', gateListener, { once: true });
+      gateTimer = setTimeout(() => timeline.play(), 10000);
+      timeline.eventCallback('onStart', () => {
+        clearTimeout(gateTimer);
+        document.removeEventListener('adroan:hold-release', gateListener);
+      });
+    }
 
     timeline.to(lines[0], {
       y: 0,
@@ -103,6 +118,8 @@ export default function HeroReveal() {
     heroPlayed = true;
 
     return () => {
+      clearTimeout(gateTimer);
+      if (gateListener) document.removeEventListener('adroan:hold-release', gateListener);
       reduceQuery.removeEventListener('change', onReduceChange);
       timeline.kill();
       // Guard the reset with a live-node check: on client-side navigation

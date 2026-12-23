@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="60" y1="30" x2="450" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF7EF"/>
+      <stop offset="1" stop-color="#EEE8D9"/>
+    </linearGradient>
+    <linearGradient id="face" x1="133" y1="116" x2="380" y2="401" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34796C"/>
+      <stop offset=".45" stop-color="#1C5D52"/>
+      <stop offset="1" stop-color="#123F3A"/>
+    </linearGradient>
+    <linearGradient id="side" x1="128" y1="120" x2="392" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#194E45"/>
+      <stop offset=".55" stop-color="#103D35"/>
+      <stop offset="1" stop-color="#082B27"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="148" y1="116" x2="359" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#85B2A0"/>
+      <stop offset=".38" stop-color="#407E6E"/>
+      <stop offset="1" stop-color="#164B41"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="130" y1="147" x2="161" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DBE8D4" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#A5C9B4" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="155%" height="155%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="3" dy="15" stdDeviation="10" flood-color="#263B30" flood-opacity=".2"/>
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#0A2B24" flood-opacity=".2"/>
+    </filter>
+    <path id="h" d="M112 282V172C112 155 120 146 137 139L204 116C222 110 234 116 234 134V207C234 216 236 220 242 219C263 215 286 213 305 212C310 212 310 210 310 205V176C310 159 317 149 333 142L369 127C389 119 400 125 400 142V232C400 236 398 237 394 236C355 224 319 222 280 227C215 233 156 251 117 285C113 288 112 287 112 282ZM112 321C112 317 113 315 116 312C148 284 186 267 224 267C243 266 262 270 272 276C278 279 277 285 273 291C247 327 218 360 186 387C177 395 168 398 157 398C131 398 112 378 112 350ZM287 381C287 342 288 312 302 293C320 267 349 254 388 252C396 251 400 256 400 265V349C400 377 378 398 349 398H304C291 398 287 394 287 381Z"/>
+    <clipPath id="frontClip">
+      <use href="#h"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="472" height="472" rx="104" fill="url(#tile)"/>
+  <rect x="21" y="21" width="470" height="470" rx="103" fill="none" stroke="#FFFFFF" stroke-opacity=".7"/>
+
+  <g transform="translate(-4 -6)">
+    <g filter="url(#shadow)">
+      <g fill="url(#side)">
+        <use href="#h" transform="translate(8 12)"/>
+        <use href="#h" transform="translate(7 10.5)"/>
+        <use href="#h" transform="translate(6 9)"/>
+        <use href="#h" transform="translate(5 7.5)"/>
+        <use href="#h" transform="translate(4 6)"/>
+        <use href="#h" transform="translate(3 4.5)"/>
+        <use href="#h" transform="translate(2 3)"/>
+        <use href="#h" transform="translate(1 1.5)"/>
+      </g>
+      <use href="#h" fill="url(#face)"/>
+      <use href="#h" fill="none" stroke="url(#edge)" stroke-width="5" stroke-linejoin="round" clip-path="url(#frontClip)"/>
+    </g>
+
+    <g clip-path="url(#frontClip)" fill="none" stroke-linecap="round">
+      <path d="M118 223V173C118 159 125 151 140 145L206 122C213 119.5 219 119.5 223 122" stroke="#B4D0BB" stroke-opacity=".43" stroke-width="1.6"/>
+      <path d="M316 199V176C316 162 322 154 336 148L372 133C379 130 385 129.5 389 132" stroke="#A5C9B4" stroke-opacity=".38" stroke-width="1.6"/>
+      <path d="M241 225C265 221 286 219 305 218" stroke="#B4D0BB" stroke-opacity=".3" stroke-width="1.4"/>
+      <path d="M120 319C151 292 187 274 224 273C240 272.5 256 275 266 280" stroke="#A5C9B4" stroke-opacity=".4" stroke-width="1.6"/>
+      <path d="M295 339C297 320 301 306 310 294C327 273 352 261 384 258" stroke="#A5C9B4" stroke-opacity=".36" stroke-width="1.6"/>
+      <path d="M119 353C120 375 136 391 157 391C167 391 174 388 182 382" stroke="#092E28" stroke-opacity=".4" stroke-width="2"/>
+      <path d="M294 378C294 388 296 391 306 391H348C373 391 392 373 393 350" stroke="#092E28" stroke-opacity=".42" stroke-width="2"/>
+      <path d="M139 168C142 163 147 159 152 157" stroke="url(#glint)" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

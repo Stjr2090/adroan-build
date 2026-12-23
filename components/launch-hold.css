@@ -1,0 +1,169 @@
+/* Launch hold - see docs/research/LAUNCH-HOLD-SPEC.md.
+   Hidden by default: only the parse-time class turns it on, so no-JS users
+   see the complete SSR hero. Transform and opacity only. */
+
+/* The root carries the state class html.launch-hold; the overlay is a div.
+   Scope by element so the state class can never hide the document itself. */
+div.launch-hold {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+html.launch-hold div.launch-hold {
+  display: block;
+}
+
+div.launch-hold.is-releasing {
+  pointer-events: none;
+}
+
+html.launch-hold-lock {
+  overflow: hidden;
+}
+
+.launch-hold-plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(46rem 30rem at 82% 18%, rgba(90, 46, 58, 0.5), transparent 70%),
+    radial-gradient(38rem 26rem at 12% 88%, rgba(43, 53, 80, 0.55), transparent 70%),
+    var(--ink);
+  will-change: transform;
+}
+
+.launch-hold-chrome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.launch-hold.is-chrome .launch-hold-chrome {
+  opacity: 1;
+  transform: none;
+}
+
+.launch-hold-mark .brand-art {
+  display: block;
+  width: 130px;
+  height: 58px;
+  background: url('/brand/logo-white.svg') center / contain no-repeat;
+}
+
+@media (max-width: 47.99rem) {
+  .launch-hold-mark .brand-art {
+    width: 98px;
+    height: 44px;
+  }
+}
+
+.launch-hold-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 8rem;
+}
+
+.launch-hold-ticks {
+  display: flex;
+  gap: 8px;
+}
+
+.launch-hold-tick {
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(255, 253, 248, 0.35);
+  border-radius: 999px;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.launch-hold-tick[data-state='done'] {
+  background-color: var(--coral);
+  border-color: var(--coral);
+}
+
+.launch-hold-tick[data-state='error'] {
+  border-color: var(--coral-deep);
+}
+
+.launch-hold-rule {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  overflow: hidden;
+  background-color: rgba(255, 253, 248, 0.18);
+}
+
+.launch-hold-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--coral), transparent);
+  animation: launch-hold-sweep 1400ms ease-in-out infinite;
+}
+
+.launch-hold-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@keyframes launch-hold-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+.launch-hold-timeout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.launch-hold-timeout[hidden] {
+  display: none;
+}
+
+.launch-hold-timeout-copy {
+  color: rgba(255, 253, 248, 0.82);
+}
+
+.launch-hold-retry {
+  margin-top: 0;
+}
+
+.launch-hold-skip {
+  color: var(--warm-white);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div.launch-hold {
+    display: none !important;
+  }
+  .launch-hold-sweep {
+    animation: none;
+  }
+  .launch-hold-chrome {
+    transition: none;
+  }
+}
