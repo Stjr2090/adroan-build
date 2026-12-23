@@ -257,6 +257,13 @@ html[data-scene^='hinga'] .site-footer {
 }
 
 /* Visually hidden, still announced by screen readers. */
+/* Masked heading lines clip descenders at tight leading (M1motion G3). */
+[data-mask-lines] .mask-line,
+[data-mask-lines] .line-mask {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

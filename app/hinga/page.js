@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import HingaScenes from '@/components/HingaScenes';
 import HingaSignupForm from '@/components/HingaSignupForm';
+import MaskLines from '@/components/MaskLines';
 import './hinga.css';
 
 export default function HingaPage() {
   return (
     <>
       <HingaScenes />
+      <MaskLines />
 
       {/* Motion-mode backdrop: one fixed layer per scene, crossfaded by
           HingaScenes at the scene boundaries (same pattern as home-wash). */}
@@ -59,7 +61,7 @@ export default function HingaPage() {
       {/* 2 — What HINGA does: light scene. */}
       <section id="hinga-what" className="hinga-scene hinga-scene-what">
         <div className="hinga-scene-inner hinga-what-inner">
-          <h2 className="hinga-scene-title">Farmers ask HINGA questions about farming.</h2>
+          <h2 className="hinga-scene-title" data-mask-lines>Farmers ask HINGA questions about farming.</h2>
           <div className="hinga-copy">
             <p>
               Planting, disease, weather, markets. The answers come back in English, Luganda and
@@ -119,7 +121,7 @@ export default function HingaPage() {
       {/* 4 — Sign up: light scene, two ways in. */}
       <section id="hinga-signup" className="hinga-scene hinga-scene-signup">
         <div className="hinga-scene-inner hinga-signup-inner">
-          <h2 className="hinga-scene-title">Two ways in.</h2>
+          <h2 className="hinga-scene-title" data-mask-lines>Two ways in.</h2>
           <div className="hinga-cta-row">
             <a
               className="hinga-button"
