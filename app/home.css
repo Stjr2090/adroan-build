@@ -165,21 +165,39 @@ html.js-hero .hero-copy .button {
   color: var(--ink);
 }
 
+/* T2 - twelve-column grid with a deliberate void: the copy holds 1-7, the
+   pillars 10-12, and columns 8-9 stay empty. The emptiness is the composition;
+   it is never animated and never filled. Collapses to one column on phones -
+   at 390px a 12-column grid is arithmetic nonsense (11 gaps alone exceed the
+   viewport). */
 .about-inner {
-  max-width: 44rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  align-items: start;
+  max-width: 72rem;
+}
+
+.about-copy {
+  grid-column: 1 / span 7;
 }
 
 .pillar-grid {
+  grid-column: 10 / -1;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.25rem;
-  margin-top: 2.5rem;
-  max-width: 42rem;
+  margin-top: 0;
 }
 
 @media (max-width: 47.99rem) {
-  .pillar-grid {
+  .about-inner {
     grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+  .about-copy,
+  .pillar-grid {
+    grid-column: 1 / -1;
   }
 }
 
