@@ -264,3 +264,51 @@ html[data-scene^='hinga'] .site-footer {
 .footer-brand { display: inline-block; color: var(--warm-white); padding: 6px 2px; margin-bottom: 1rem; }
 .footer-brand .brand-art { width: 98px; height: 44px; background: url('/brand/logo-white.svg') center / contain no-repeat; }
 html[data-scene^='hinga'] .footer-brand .brand-art { background-image: url('/brand/logo-primary.svg'); }
+
+/* ------------------------------------------------------------------
+   Foundation tokens (from the owner's design frames, 2026-12-23).
+   Additive only: nothing above is changed. The OG palette stays the
+   base; these extend it with the cream scale, the HINGA greens and the
+   frame type scale so later screens are wiring, not re-deciding.
+   ------------------------------------------------------------------ */
+:root {
+  /* Cream scale */
+  --cream: #F4F1EA;
+  --cream-soft: #FEFCF9;
+  --cream-border: #E5E2DB;
+  --cream-muted: #ADABA5;
+  --ink-elevated: #27313C;
+  --ink-muted: #555F6B;
+  --ink-subtle: #6E7884;
+
+  /* HINGA greens */
+  --hinga-pine: #0A2B24;
+  --hinga-green: #164E47;
+  --hinga-leaf: #34796C;
+  --hinga-sage: #A5C9B4;
+  --hinga-parchment: #FAF7EF;
+
+  /* Frame type scale (mobile first; md bumps in the frames) */
+  --text-display-xl: clamp(2rem, 6.5vw, 4rem);
+  --text-display-lg: clamp(1.875rem, 5.5vw, 3rem);
+  --text-headline-lg: clamp(1.625rem, 4vw, 2.25rem);
+  --text-headline-md: 1.5rem;
+  --text-body-lg: 1.125rem;
+  --text-body-md: 1rem;
+  --text-label-lg: 0.875rem;
+  --text-mono-xs: 0.75rem;
+  --tracking-mono: 0.11em;
+
+  /* Motion aliases onto the one easing the build already owns */
+  --dur-state: 180ms;
+  --dur-scroll: 450ms;
+}
+
+/* Mono voice: uppercase, wide tracking, tabular figures. */
+.mono-label {
+  font-family: var(--font-inter), ui-monospace, monospace;
+  font-size: var(--text-mono-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}

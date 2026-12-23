@@ -538,12 +538,9 @@ html[data-theme='light'] .strip-dot.is-active .dot {
 }
 .brand-hinga-lockup .brand-hinga {
   display: block;
-  width: 54px;
+  width: 27px;
   height: 27px;
-  background: url('/brand/hinga-logo-white.svg') center / contain no-repeat;
-}
-html[data-header-backdrop='light'] .site-header .brand-hinga-lockup .brand-hinga {
-  background-image: url('/brand/hinga-logo.svg');
+  background: url('/brand/cultivated-mark-flat.svg') center / contain no-repeat;
 }
 @media (max-width: 47.99rem) {
   .site-header .brand-hinga-lockup {
